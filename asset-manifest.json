@@ -1,18 +1,18 @@
 {
   "files": {
-    "main.css": "/Portfolio/static/css/main.7dce822c.css",
-    "main.js": "/Portfolio/static/js/main.f7981689.js",
+    "main.css": "/Portfolio/static/css/main.8c6b0bbb.css",
+    "main.js": "/Portfolio/static/js/main.92a16ae1.js",
     "static/media/proj-livro.png": "/Portfolio/static/media/proj-livro.77c8cbfc92b099e45b6d.png",
-    "static/media/proj-cms.png": "/Portfolio/static/media/proj-cms.b21bf057f2a5914bf037.png",
     "static/media/ppt.png": "/Portfolio/static/media/ppt.b66ea400d4d62b757499.png",
     "static/media/proj_port.png": "/Portfolio/static/media/proj_port.19e187a2460d7654b2e5.png",
     "static/media/ed.png": "/Portfolio/static/media/ed.98022bee350ff90be784.png",
+    "static/media/proj-galeria.png": "/Portfolio/static/media/proj-galeria.4bf6077c65c18f719230.png",
     "index.html": "/Portfolio/index.html",
-    "main.7dce822c.css.map": "/Portfolio/static/css/main.7dce822c.css.map",
-    "main.f7981689.js.map": "/Portfolio/static/js/main.f7981689.js.map"
+    "main.8c6b0bbb.css.map": "/Portfolio/static/css/main.8c6b0bbb.css.map",
+    "main.92a16ae1.js.map": "/Portfolio/static/js/main.92a16ae1.js.map"
   },
   "entrypoints": [
-    "static/css/main.7dce822c.css",
-    "static/js/main.f7981689.js"
+    "static/css/main.8c6b0bbb.css",
+    "static/js/main.92a16ae1.js"
   ]
 }
