@@ -1,110 +1,153 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
-import styles from './StylesModules/Sobre.module.css';
+import styles from "./StylesModules/Sobre.module.css";
 
-import { FaGithub,FaPython,FaReact,FaGitAlt,FaJava,FaNodeJs } from "react-icons/fa";
+import {
+  FaGithub,
+  FaPython,
+  FaReact,
+  FaGitAlt,
+  FaJava,
+  FaNodeJs,
+} from "react-icons/fa";
 import { IoLogoJavascript } from "react-icons/io5";
-import { SiC, SiGreensock, SiPostgresql, SiSpringboot, SiCloudinary } from "react-icons/si";
+import {
+  SiC,
+  SiGreensock,
+  SiPostgresql,
+  SiSpringboot,
+  SiN8N,
+} from "react-icons/si";
 
 function Sobre() {
-    const techRef = useRef(null);
-    const lastIndexes = useRef([]);
+  const techRef = useRef(null);
+  const lastIndexes = useRef([]);
 
-    useEffect(() => {
-        if (!techRef.current) return;
+  useEffect(() => {
+    if (!techRef.current) return;
 
-        const items = Array.from(techRef.current.querySelectorAll("nav"));
-        const COLS = 6;
+    const items = Array.from(techRef.current.querySelectorAll("nav"));
+    const COLS = 6;
 
-        function getNeighbors(index) {
-            return [
-                index,
-                index - 1,
-                index + 1,
-                index - COLS,
-                index + COLS
-            ];
+    function getNeighbors(index) {
+      return [index, index - 1, index + 1, index - COLS, index + COLS];
+    }
+
+    function animateRandom() {
+      items.forEach((item) => item.classList.remove(styles.isActive));
+
+      const forbidden = new Set(lastIndexes.current.flatMap(getNeighbors));
+      const available = items.map((_, i) => i).filter((i) => !forbidden.has(i));
+
+      // fallback se ficar muito restrito
+      const pool = available.length >= 2 ? available : items.map((_, i) => i);
+
+      const selectedIndexes = [];
+      while (selectedIndexes.length < 2) {
+        const rand = pool[Math.floor(Math.random() * pool.length)];
+        if (!selectedIndexes.includes(rand)) {
+          selectedIndexes.push(rand);
         }
+      }
 
-        function animateRandom() {
-            items.forEach(item => item.classList.remove(styles.isActive));
+      lastIndexes.current = selectedIndexes;
 
-            const forbidden = new Set(lastIndexes.current.flatMap(getNeighbors));
-            const available = items
-                .map((_, i) => i)
-                .filter(i => !forbidden.has(i));
+      selectedIndexes.forEach((index) => {
+        const item = items[index];
+        item.classList.add(styles.isActive);
 
-            // fallback se ficar muito restrito
-            const pool = available.length >= 2
-                ? available
-                : items.map((_, i) => i);
+        gsap.fromTo(
+          item,
+          {},
+          {
+            duration: 0.6,
+            yoyo: true,
+            repeat: 1,
+          },
+        );
+      });
+    }
 
-            const selectedIndexes = [];
-            while (selectedIndexes.length < 2) {
-                const rand = pool[Math.floor(Math.random() * pool.length)];
-                if (!selectedIndexes.includes(rand)) {
-                    selectedIndexes.push(rand);
-                }
-            }
+    animateRandom();
+    const interval = setInterval(animateRandom, 1800);
 
-            lastIndexes.current = selectedIndexes;
+    return () => clearInterval(interval);
+  }, []);
 
-            selectedIndexes.forEach(index => {
-                const item = items[index];
-                item.classList.add(styles.isActive);
+  return (
+    <div id="about" className={styles.container}>
+      <nav>
+        <h1>Um pouco sobre mim</h1>
+        <p>
+          Olá! Me chamo Matheus, tenho 26 anos e sou técnico em Informática pelo
+          IFSP. Atualmente, curso Engenharia da Computação na Unicamp, onde
+          também colaboro em um projeto de extensão sobre autogestão e
+          cooperativas populares. Tenho interesse em desenvolvimento de
+          software, integração de sistemas e automação de processos, utilizando
+          tecnologias como React, Java, Spring Boot, PostgreSQL e n8n. Também
+          desenvolvo projetos pessoais e realizo freelances, buscando
+          constantemente aprender e explorar novas tecnologias.
+        </p>
+      </nav>
 
-                gsap.fromTo(
-                    item,
-                    { },
-                    {
+      <nav>
+        <h2>Habilidades</h2>
 
-                        duration: 0.6,
-                        yoyo: true,
-                        repeat: 1,
-                    }
-                );
-            });
-        }
+        <div ref={techRef} className={styles.tech}>
+          <nav>
+            <FaPython />
+            <p>Python</p>
+          </nav>
+          <nav>
+            <FaGitAlt />
+            <p>Git</p>
+          </nav>
+          <nav>
+            <FaReact />
+            <p>React</p>
+          </nav>
+          <nav>
+            <FaJava />
+            <p>Java</p>
+          </nav>
+          <nav>
+            <IoLogoJavascript />
+            <p>JavaScript</p>
+          </nav>
+          <nav>
+            <FaGithub />
+            <p>Github</p>
+          </nav>
 
-        animateRandom();
-        const interval = setInterval(animateRandom, 1800);
-
-        return () => clearInterval(interval);
-    }, []);
-
-    return (
-        <div id="about" className={styles.container}>
-            <nav>
-                <h1>Um pouco sobre mim</h1>
-                <p>
-                    Olá! Me chamo Matheus, tenho 25 anos e sou técnico em Informática, formado pelo IFSP (2016–2019), onde descobri minha paixão por programação.
-                     Atualmente, curso Engenharia da Computação na Unicamp, onde também colaboro em um projeto de extensão sobre autogestão e cooperativas populares.
-                     Além disso, realizo freelances e me dedico a projetos pessoais, sempre buscando aprimorar minhas habilidades e explorar novas tecnologias.
-                </p>
-            </nav>
-
-            <nav>
-                <h2>Habilidades</h2>
-
-                <div ref={techRef} className={styles.tech}>
-                    <nav><FaPython /><p>Python</p></nav>
-                    <nav><FaGitAlt /><p>Git</p></nav>
-                    <nav><FaReact /><p>React</p></nav>
-                    <nav><FaJava /><p>Java</p></nav>
-                    <nav><IoLogoJavascript /><p>JavaScript</p></nav>
-                    <nav><FaGithub /><p>Github</p></nav>
-
-                    <nav><SiSpringboot /><p>Spring Boot</p></nav>
-                    <nav><SiCloudinary /><p>Cloudinary</p></nav>
-                    <nav><SiC /><p>Linguagem C</p></nav>
-                    <nav><FaNodeJs /><p>NodeJS</p></nav>
-                    <nav><SiGreensock /><p>GSAP</p></nav>
-                    <nav><SiPostgresql/><p>PostgreSQL</p></nav>
-                </div>
-            </nav>
+          <nav>
+            <SiSpringboot />
+            <p>Spring Boot</p>
+          </nav>
+          <nav>
+            <SiN8N />
+            <p>N8N</p>
+          </nav>
+          <nav>
+            <SiC />
+            <p>Linguagem C</p>
+          </nav>
+          <nav>
+            <FaNodeJs />
+            <p>NodeJS</p>
+          </nav>
+          <nav>
+            <SiGreensock />
+            <p>GSAP</p>
+          </nav>
+          <nav>
+            <SiPostgresql />
+            <p>PostgreSQL</p>
+          </nav>
         </div>
-    );
+      </nav>
+    </div>
+  );
 }
 
 export default Sobre;
